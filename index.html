@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemarketing Research Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    
+    
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-panel: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #334155;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            display: flex; 
+            height: 100vh; 
+            overflow: hidden;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+        }
+        #sidebar { 
+            width: 280px; 
+            background: var(--bg-panel); 
+            border-right: 1px solid var(--border-color); 
+            padding: 20px; 
+            overflow-y: auto; 
+            flex-shrink: 0; 
+        }
+        #sidebar h3 {
+            color: var(--text-muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        #sidebar a { 
+            display: block; 
+            padding: 10px 12px; 
+            margin-bottom: 4px; 
+            color: var(--text-main); 
+            text-decoration: none; 
+            border-radius: 6px; 
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        #sidebar a:hover, #sidebar a.active { 
+            background: var(--accent); 
+            color: white;
+        }
+        #content-wrapper {
+            display: flex;
+            flex-grow: 1;
+            overflow: hidden;
+            flex-direction: column;
+        }
+        .header {
+            padding: 20px 40px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header h2 { margin: 0; font-size: 20px; color: #fff; }
+        .pulsing-dot {
+            width: 10px; height: 10px; background: var(--success); border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        #content { 
+            flex-grow: 1; 
+            padding: 40px; 
+            overflow-y: auto; 
+            background: var(--bg-dark); 
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .feed-item {
+            background: var(--bg-panel); 
+            border: 1px solid var(--border-color); 
+            border-radius: 12px; 
+            padding: 30px; 
+            margin-bottom: 24px; 
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .feed-item:hover { 
+            transform: translateY(-4px); 
+            border-color: var(--accent); 
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+
+        /* Markdown Styling inside content */
+        #content h1 { color: #fff; font-size: 28px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        #content h2 { color: var(--accent); font-size: 20px; margin-top: 30px; }
+        #content h3 { color: #e2e8f0; font-size: 16px; }
+        #content a { color: var(--accent); text-decoration: none; }
+        #content a:hover { text-decoration: underline; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 13px; background: var(--bg-panel); border-radius: 8px; overflow: hidden; }
+        th, td { border: 1px solid var(--border-color); padding: 12px; text-align: left; }
+        th { background-color: rgba(0,0,0,0.2); color: var(--text-muted); text-transform: uppercase; font-size: 11px; }
+        
+        /* Live Feed Briefing Styling for Main Content */
+        .feed-item { 
+            background: var(--bg-panel); 
+            border: 1px solid var(--border-color); 
+            border-radius: 8px; 
+            padding: 24px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .feed-item:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .feed-date { font-size: 12px; color: var(--accent); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
+        .feed-date a { color: var(--accent); text-decoration: none; }
+        .feed-item strong { color: #fff; font-size: 18px; display: block; margin-bottom: 10px; }
+        .feed-item p, .feed-item br + text { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+        .feed-item ul { margin: 12px 0; padding-left: 20px; font-size: 14px; color: var(--text-muted); }
+        .feed-item li { margin-bottom: 6px; }
+        
+        /* Custom Scrollbar for dashboard vibe */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    </style>
+
+
+
+
+
+</head>
+<body>
+    <div id="sidebar">
+        <h3>Overzicht</h3>
+        <a href="#" id="home-btn" onclick="loadFeed(this)">🏠 Home (Live Intelligence)</a>
+
+        <h3>Live Data & Tools</h3>
+        <a href="#" onclick="loadFile('TELEMARKETING_DASHBOARD_TEMPLATE_SOCIAL.md', this)">📊 De Master Tabellen (Data)</a>
+        <a href="#" onclick="loadFile('TRENDS.md', this)">📈 Google Trends (NL)</a>
+        <a href="#" onclick="loadFile('SOCIAL_GRAPH.md', this)">🕸️ Social Graph (Visual)</a>
+        <a href="#" onclick="loadFile('TODO_DASHBOARD_FILLER.md', this)">📋 To-Do & Portal</a>
+
+        <h3>Achtergrond & Context</h3>
+        <a href="#" onclick="loadFile('LEGISLATIVE_HISTORY.md', this)">🏛️ Wetgevingsgeschiedenis</a>
+        <a href="#" onclick="loadFile('PHASE_2_MARKET_ANALYSIS.md', this)">📉 De Energiemarkt & ACM</a>
+
+        <h3>Research Fases (Log)</h3>
+        <a href="#" onclick="loadFile('PHASE_1_SOCIAL_INTELLIGENCE.md', this)">Phase 1: Social Intelligence</a>
+        <a href="#" onclick="loadFile('PHASE_3_OPPORTUNITIES.md', this)">💡 Kansen & Oplossingen</a>
+        
+        <h3>Het Master Doel</h3>
+        <a href="#" onclick="loadFile('MASTER_RESEARCH_PROTOCOL.md', this)">👑 Master Research Protocol</a>
+        <a href="#" onclick="loadFile('GEO_MASTER_DASHBOARD.md', this)">🤖 GEO Master Dashboard</a>
+    </div>
+    
+    <div id="content-wrapper">
+        <div class="header">
+            <div class="pulsing-dot" id="status-dot"></div> 
+            <h2 id="page-title">Live Intelligence Briefing</h2>
+        </div>
+        <div id="content">
+            <div style="text-align:center; padding: 40px; color: #94a3b8;">Laden van live intercepties...</div>
+        </div>
+    </div>
+
+    <script>
+        let feedInterval;
+
+        async function loadFile(filename, element) {
+            clearInterval(feedInterval); // Stop auto-refreshing feed when viewing a file
+            document.getElementById('status-dot').style.background = 'var(--accent)';
+            
+            if(element) {
+                document.querySelectorAll('#sidebar a').forEach(a => a.classList.remove('active'));
+                element.classList.add('active');
+                document.getElementById('page-title').innerText = element.innerText;
+            }
+            
+            try {
+                const response = await fetch(filename);
+                if (!response.ok) throw new Error('File not found');
+                const text = await response.text();
+                document.getElementById('content').innerHTML = marked.parse(text);
+                setTimeout(() => {
+                    if(typeof mermaid !== 'undefined') {
+                        mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
+                    }
+                }, 100);
+            } catch (error) {
+                document.getElementById('content').innerHTML = '<h2>Error loading file</h2><p>' + error.message + '</p>';
+            }
+        }
+
+        async function loadFeed(element) {
+            document.getElementById('status-dot').style.background = 'var(--success)';
+            
+            if(element) {
+                document.querySelectorAll('#sidebar a').forEach(a => a.classList.remove('active'));
+                element.classList.add('active');
+                document.getElementById('page-title').innerText = "Live Intelligence Briefing";
+            }
+            
+            const fetchFeed = async () => {
+                try {
+                    const timestamp = new Date().getTime();
+                    const response = await fetch('LIVE_FEED.md?t=' + timestamp);
+                    if (!response.ok) return;
+                    const text = await response.text();
+                    
+                    // Only update if we are still on the Home tab
+                    if (document.getElementById('page-title').innerText === "Live Intelligence Briefing") {
+                        document.getElementById('content').innerHTML = text; 
+                    }
+                } catch (error) {
+                    console.log("No live feed yet.");
+                }
+            };
+            
+            await fetchFeed();
+            clearInterval(feedInterval);
+            feedInterval = setInterval(fetchFeed, 30000); // Auto refresh every 30s
+        }
+        
+        // Auto-load Home Feed
+        window.onload = () => {
+            const homeBtn = document.getElementById('home-btn');
+            loadFeed(homeBtn);
+        };
+    </script>
+</body>
+</html>
+
