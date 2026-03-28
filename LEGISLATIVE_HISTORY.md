@@ -50,3 +50,21 @@ De zakelijke sector (B2C, telecom, commerciële energie) reageerde met woede en 
 
 ---
 *Dit document wordt beheerd door de autonome onderzoeks-agent en wordt geüpdatet zodra nieuwe notulen uit de Tweede Kamer of EU worden gepubliceerd.*
+
+---
+
+## 🏛️ De Genadeslag (2025-2026): Waarom de Soft Opt-in sneuvelde
+*Laatste Update: De Parlementaire Geschiedenis*
+
+**Het Debat en de Publieke Irritatie**
+De val van de 'soft opt-in' (Artikel 11.7 Telecommunicatiewet) kwam niet uit de lucht vallen. Al in 2021 werd de wet aangepast (verplichte opt-in voor koude B2C en ZZP telemarketing). Wat toen werd overgehouden was een 'reddingsboei' voor bedrijven: je mocht je eigen, bestaande (en ex-)klanten nog bellen voor gelijksoortige producten. 
+
+Dit bleek het Paard van Troje. Energiebedrijven, kranten en telecomproviders gebruikten deze maas in de wet maximaal om grootschalige, agressieve "win-back" campagnes te draaien, vaak via facilitaire BPO's. Het aantal ACM-klachten over 'misleidende verkooppraatjes' en het niet respecteren van het Recht van Verzet explodeerde (bijv. de HEM boetes).
+
+**Het Amendement dat de Markt Kantelde**
+De wetgever (en de Tweede Kamer) constateerde in 2024 en 2025 dat het zogenaamde "schriftelijkheidsvereiste" (een consument moet ná het telefoongesprek alsnog tekenen) in de praktijk simpelweg faalde. Consumenten bleven overdonderd en misleid achter. 
+
+De politieke conclusie was unaniem: de enige manier om de agressie te stoppen, is de voordeur (de telefoonlijn) preventief dichttimmeren. Tijdens de behandeling van de Energiewet en de Telecommunicatiewet werd met breed draagvlak een amendement ingediend en aangenomen om de uitzondering van de klantrelatie per 1 juli 2026 volledig te schrappen (met de bekende, smalle uitzonderingen voor loterijen en goede doelen).
+
+**De Boodschap aan Directies:**
+Het was geen toevallige bijkomstigheid, het was een **bewuste, gerichte aanval** van de overheid op het retentiemodel. Bedrijven kregen een waarschuwing in 2021, maar de markt weigerde haar agressieve gedrag te corrigeren. De wet van 2026 is de uiteindelijke rekening van dit gedrag.

@@ -1,0 +1,48 @@
+{
+  "name": "telemarketing-knowledge-hub",
+  "version": "1.0.0",
+  "description": "Community Knowledge Hub for Telemarketing & Customer Contact 2026",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'No build step required for static site'",
+    "deploy": "./deploy.sh",
+    "deploy:github": "./deploy.sh github-pages",
+    "deploy:netlify": "./deploy.sh netlify",
+    "deploy:manual": "./deploy.sh manual",
+    "lint": "echo 'No linting configured'",
+    "test": "echo 'No tests configured'"
+  },
+  "keywords": [
+    "telemarketing",
+    "customer-contact",
+    "knowledge-hub",
+    "2026",
+    "compliance",
+    "marketing",
+    "dashboard"
+  ],
+  "author": "Interesto",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Interesto/telemarketing-research.git"
+  },
+  "homepage": "https://interesto.github.io/telemarketing-research/",
+  "bugs": {
+    "url": "https://github.com/Interesto/telemarketing-research/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "marked": "^9.0.0",
+    "netlify-cli": "^17.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

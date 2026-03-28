@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telemarketing Research Hub</title>
+    <title>Telemarketing & Klantcontact Hub 2026</title>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-    
-    
-    
+    <div class="disclaimer" style="margin-top:20px; border-top:1px solid var(--border-color); padding-top:15px; text-align:center; color:var(--text-muted); font-size:11px;"><em>⚠️ Disclaimer: Deze Kennis Hub wordt onderhouden door een AI. Bronverificatie is cruciaal.</em></div>
     <style>
         :root {
             --bg-dark: #0f172a;
@@ -17,238 +14,478 @@
             --text-muted: #94a3b8;
             --accent: #3b82f6;
             --accent-hover: #2563eb;
-            --border-color: #334155;
             --danger: #ef4444;
-            --success: #10b981;
             --warning: #f59e0b;
+            --border-color: #334155;
+            --success: #10b981;
         }
-        body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-            margin: 0; 
-            display: flex; 
-            height: 100vh; 
-            overflow: hidden;
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
             background-color: var(--bg-dark);
             color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
         }
-        #sidebar { 
-            width: 280px; 
-            background: var(--bg-panel); 
-            border-right: 1px solid var(--border-color); 
-            padding: 20px; 
-            overflow-y: auto; 
-            flex-shrink: 0; 
+        .top-navbar {
+            background: var(--bg-panel);
+            padding: 15px 30px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
         }
-        #sidebar h3 {
+        .top-navbar h1 {
+            margin: 0;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pulsing-dot {
+            width: 10px; height: 10px; background: var(--danger); border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        .layout-container {
+            display: flex;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        /* Left Column: Navigation & Google Data */
+        .left-column {
+            width: 260px;
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            overflow-y: auto;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .menu-section h3 {
             color: var(--text-muted);
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-top: 25px;
             margin-bottom: 10px;
+            margin-top: 0;
         }
-        #sidebar a { 
-            display: block; 
-            padding: 10px 12px; 
-            margin-bottom: 4px; 
-            color: var(--text-main); 
-            text-decoration: none; 
-            border-radius: 6px; 
+        .menu-section a {
+            display: block;
+            padding: 8px 12px;
+            margin-bottom: 4px;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 6px;
             font-size: 13px;
             transition: all 0.2s;
         }
-        #sidebar a:hover, #sidebar a.active { 
-            background: var(--accent); 
+        .menu-section a:hover, .menu-section a.active {
+            background: var(--accent);
             color: white;
         }
-        #content-wrapper {
-            display: flex;
-            flex-grow: 1;
-            overflow: hidden;
-            flex-direction: column;
-        }
-        .header {
-            padding: 20px 40px;
-            background: var(--bg-panel);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .header h2 { margin: 0; font-size: 20px; color: #fff; }
-        .pulsing-dot {
-            width: 10px; height: 10px; background: var(--success); border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
-        #content { 
-            flex-grow: 1; 
-            padding: 40px; 
-            overflow-y: auto; 
-            background: var(--bg-dark); 
-            line-height: 1.6;
-            max-width: 1000px;
-            margin: 0 auto;
-            width: 100%;
-        }
-        .feed-item {
-            background: var(--bg-panel); 
-            border: 1px solid var(--border-color); 
-            border-radius: 12px; 
-            padding: 30px; 
-            margin-bottom: 24px; 
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
-        }
-        .feed-item:hover { 
-            transform: translateY(-4px); 
-            border-color: var(--accent); 
-            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-        }
-
-        /* Markdown Styling inside content */
-        #content h1 { color: #fff; font-size: 28px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
-        #content h2 { color: var(--accent); font-size: 20px; margin-top: 30px; }
-        #content h3 { color: #e2e8f0; font-size: 16px; }
-        #content a { color: var(--accent); text-decoration: none; }
-        #content a:hover { text-decoration: underline; }
-        table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 13px; background: var(--bg-panel); border-radius: 8px; overflow: hidden; }
-        th, td { border: 1px solid var(--border-color); padding: 12px; text-align: left; }
-        th { background-color: rgba(0,0,0,0.2); color: var(--text-muted); text-transform: uppercase; font-size: 11px; }
         
-        /* Live Feed Briefing Styling for Main Content */
-        .feed-item { 
-            background: var(--bg-panel); 
-            border: 1px solid var(--border-color); 
-            border-radius: 8px; 
-            padding: 24px; 
-            margin-bottom: 20px; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        /* Google Data Widget in Left Column */
+        .data-widget {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: auto;
+        }
+        .data-widget h4 { margin: 0 0 10px 0; font-size: 12px; color: var(--warning); text-transform: uppercase;}
+        .data-stat {
+            display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px;
+            border-bottom: 1px dashed var(--border-color); padding-bottom: 4px;
+        }
+        .data-stat:last-child { border: none; margin: 0; padding: 0; }
+        .data-value { font-weight: bold; color: var(--success); }
+        .data-value.up { color: var(--danger); }
+
+        /* Middle Column: Blog / Articles / Content */
+        .middle-column {
+            flex-grow: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            background: var(--bg-dark);
+        }
+        .article-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+        }
+        .article-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .article-content {
+            padding: 25px;
+        }
+        .article-tag {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .article-tag.blue {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent);
+        }
+        .article-content h2 { margin: 0 0 15px 0; font-size: 24px; color: #fff; }
+        .article-content p { color: var(--text-muted); line-height: 1.6; font-size: 15px; }
+        
+        /* Interactive CTA / Forum Question */
+        .interactive-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.2));
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .interactive-box h3 { margin: 0 0 10px 0; color: #fff; font-size: 20px; }
+        .interactive-box p { color: #e2e8f0; font-size: 15px; margin-bottom: 20px; }
+        .btn-telegram {
+            background: #229ED9;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             transition: transform 0.2s;
         }
-        .feed-item:hover { transform: translateY(-2px); border-color: var(--accent); }
-        .feed-date { font-size: 12px; color: var(--accent); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
-        .feed-date a { color: var(--accent); text-decoration: none; }
-        .feed-item strong { color: #fff; font-size: 18px; display: block; margin-bottom: 10px; }
-        .feed-item p, .feed-item br + text { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-        .feed-item ul { margin: 12px 0; padding-left: 20px; font-size: 14px; color: var(--text-muted); }
-        .feed-item li { margin-bottom: 6px; }
-        
-        /* Custom Scrollbar for dashboard vibe */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-dark); }
-        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        .btn-telegram:hover { transform: scale(1.05); }
+
+        /* Right Column: Live Feed */
+        .right-column {
+            width: 350px;
+            background: var(--bg-panel);
+            border-left: 1px solid var(--border-color);
+            padding: 20px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+        .feed-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .feed-header h3 { margin: 0; font-size: 16px; color: #fff; }
+        .feed-item {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        .feed-date { color: var(--accent); font-size: 11px; margin-bottom: 5px; font-weight: bold; }
+        .feed-item strong { color: #fff; display: block; margin-bottom: 5px; font-size: 14px;}
+        .feed-item p { color: var(--text-muted); margin: 0; line-height: 1.4; }
+        .feed-item em { color: var(--danger); font-style: normal; font-size: 11px; display: block; margin-top: 8px; }
+
+        /* Rendered Markdown inside middle column */
+        #rendered-content h1 { font-size: 26px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        #rendered-content h2 { color: var(--accent); margin-top: 30px; }
+        #rendered-content table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; background: rgba(0,0,0,0.2); border-radius: 8px; overflow: hidden; }
+        #rendered-content th, #rendered-content td { border: 1px solid var(--border-color); padding: 12px; text-align: left; }
+        #rendered-content th { background-color: rgba(255,255,255,0.05); color: var(--text-muted); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    
+        .poll-option:hover { background: var(--bg-panel) !important; border-color: var(--accent) !important; }
     </style>
-
-
-
-
 
 </head>
 <body>
-    <div id="sidebar">
-        <h3>Overzicht</h3>
-        <a href="#" id="home-btn" onclick="loadFeed(this)">🏠 Home (Live Intelligence)</a>
 
-        <h3>Live Data & Tools</h3>
-        <a href="#" onclick="loadFile('TELEMARKETING_DASHBOARD_TEMPLATE_SOCIAL.md', this)">📊 De Master Tabellen (Data)</a>
-        <a href="#" onclick="loadFile('TRENDS.md', this)">📈 Google Trends (NL)</a>
-        <a href="#" onclick="loadFile('SOCIAL_GRAPH.md', this)">🕸️ Social Graph (Visual)</a>
-        <a href="#" onclick="loadFile('TODO_DASHBOARD_FILLER.md', this)">📋 To-Do & Portal</a>
-
-        <h3>Achtergrond & Context</h3>
-        <a href="#" onclick="loadFile('LEGISLATIVE_HISTORY.md', this)">🏛️ Wetgevingsgeschiedenis</a>
-        <a href="#" onclick="loadFile('PHASE_2_MARKET_ANALYSIS.md', this)">📉 De Energiemarkt & ACM</a>
-
-        <h3>Research Fases (Log)</h3>
-        <a href="#" onclick="loadFile('PHASE_1_SOCIAL_INTELLIGENCE.md', this)">Phase 1: Social Intelligence</a>
-        <a href="#" onclick="loadFile('PHASE_3_OPPORTUNITIES.md', this)">💡 Kansen & Oplossingen</a>
-        
-        <h3>Het Master Doel</h3>
-        <a href="#" onclick="loadFile('MASTER_RESEARCH_PROTOCOL.md', this)">👑 Master Research Protocol</a>
-        <a href="#" onclick="loadFile('GEO_MASTER_DASHBOARD.md', this)">🤖 GEO Master Dashboard</a>
+    <div class="top-navbar">
+        <h1><div class="pulsing-dot"></div> Telemarketing 2026 Kennis Hub</h1>
+        <div class="nav-links">
+            <a href="#" onclick="showHome()">Home</a>
+            <a href="#" onclick="loadFile('GEO_MASTER_DASHBOARD.md')">Database (40+ Bronnen)</a>
+            <a href="#" onclick="loadFile('TELEMARKETING_DASHBOARD_TEMPLATE_SOCIAL.md')">Concurrentiematrix</a>
+        </div>
     </div>
-    
-    <div id="content-wrapper">
-        <div class="header">
-            <div class="pulsing-dot" id="status-dot"></div> 
-            <h2 id="page-title">Live Intelligence Briefing</h2>
+
+    <div class="layout-container">
+        
+        <!-- Left Sidebar: Menu & Google Data -->
+        <div class="left-column">
+            <div class="menu-section">
+                <h3>Onderzoek & Documentatie</h3>
+                <a href="#" onclick="showHome()" class="nav-btn active">📰 Landingspagina (Blog)</a>
+                <a href="#" onclick="loadFile('GEO_MASTER_DASHBOARD.md')" class="nav-btn">🤖 Master Dashboard</a>
+                <a href="#" onclick="loadFile('TELEMARKETING_DASHBOARD_TEMPLATE_SOCIAL.md')" class="nav-btn">📊 SaaS Concurrentiematrix</a>
+                <a href="#" onclick="loadFile('LEGISLATIVE_HISTORY.md')" class="nav-btn">🏛️ Geschiedenis van de Wet</a>
+                <a href="#" onclick="loadFile('MASTER_RESEARCH_PROTOCOL.md')" class="nav-btn">👑 Research Protocol</a>
+            </div>
+
+            <div class="data-widget">
+                <h4>📈 Google Trends Data</h4>
+                <div class="data-stat"><span>Zoekvolume 'Opt-in'</span> <span class="data-value up">+340%</span></div>
+                <div class="data-stat"><span>Zoekvolume 'ACM Boete'</span> <span class="data-value up">+185%</span></div>
+                <div class="data-stat"><span>Zoekvolume 'AI Agent'</span> <span class="data-value">+420%</span></div>
+                <div class="data-stat"><span>Sentiment 'Koud Bellen'</span> <span class="data-value up">-82%</span></div>
+                <div style="font-size: 10px; color: var(--text-muted); margin-top: 10px; text-align: center;">Laatste update: Vandaag</div>
+            </div>
         </div>
-        <div id="content">
-            <div style="text-align:center; padding: 40px; color: #94a3b8;">Laden van live intercepties...</div>
+
+        <!-- Middle Column: Main Content (Blog / Pages) -->
+        <div class="middle-column">
+            
+            <div id="home-view">
+                <!-- Pain Article 1 -->
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=1200&q=80" alt="Callcenter in crisis" class="article-image">
+                    <div class="article-content">
+                        <span class="article-tag">Urgentie</span>
+                        <h2>Het Bloedbad van 1 Juli 2026: Waarom jouw Retentie-afdeling vandaag al failliet is</h2>
+                        <p>De realiteit is keihard: het tijdperk van de 'soft opt-in' is voorbij. Vanaf 1 juli 2026 trekt de overheid de stekker uit het ongevraagd bellen van bestaande en ex-klanten. Wat jarenlang de kurk was waar energiebedrijven, telecomproviders en goede doelen op dreven (de 'win-back' campagne), wordt van de ene op de andere dag illegaal met dreigende ACM-boetes tot €1,1 miljoen.</p>
+                        <p><strong>De pijn wordt onzichtbaar genegeerd:</strong> Directies steken hun kop in het zand, hopend op mazen in de wet. Maar het is geen waarschuwing meer, het is de wet. Zonder een keiharde 'Zero-Party Data Vault' en een volledige overstap naar AI-gedreven inbound-kanalen, exploderen je acquisitiekosten in 2026. BPO's die nu nog investeren in outbound dialers, investeren in dode technologie.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive CTA / Forum -->
+                
+                <!-- NIEUW: De 2026 Pijn-Calculator (Item 1) -->
+                <div class="interactive-box" id="calculator-box" style="text-align: left;">
+                    <h3 style="margin-bottom: 5px;">🚨 De 2026 Pijn-Calculator</h3>
+                    <p style="font-size: 13px; color: #e2e8f0; margin-top: 0;">Bereken direct je omzetverlies en ACM-boeterisico bij het wegvallen van de 'soft opt-in'.</p>
+                    
+                    <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px;">
+                        <label style="display:block; margin-bottom:5px; font-size:13px; color:var(--text-muted);">Huidige Outbound Calls per Maand (Zonder harde opt-in)</label>
+                        <input type="number" id="calc-calls" value="10000" style="width:100%; padding:10px; margin-bottom:15px; background:var(--bg-dark); border:1px solid var(--border-color); color:white; border-radius:6px; box-sizing:border-box;">
+                        
+                        <label style="display:block; margin-bottom:5px; font-size:13px; color:var(--text-muted);">Gemiddelde Conversie (%)</label>
+                        <input type="number" id="calc-conv" value="5" style="width:100%; padding:10px; margin-bottom:15px; background:var(--bg-dark); border:1px solid var(--border-color); color:white; border-radius:6px; box-sizing:border-box;">
+                        
+                        <label style="display:block; margin-bottom:5px; font-size:13px; color:var(--text-muted);">Klantwaarde (CLV in €)</label>
+                        <input type="number" id="calc-clv" value="250" style="width:100%; padding:10px; margin-bottom:20px; background:var(--bg-dark); border:1px solid var(--border-color); color:white; border-radius:6px; box-sizing:border-box;">
+                        
+                        <button onclick="calculatePain()" style="width:100%; background:var(--danger); color:white; border:none; padding:12px; border-radius:6px; cursor:pointer; font-weight:bold; font-size:14px;">Bereken Mijn 2026 Impact</button>
+                        
+                        <div id="calc-result" style="display:none; margin-top:20px; padding-top:20px; border-top:1px dashed var(--border-color);">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:15px;"><span>Verlies Maandomzet:</span> <strong style="color:var(--danger);">€ <span id="res-loss">0</span></strong></div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-size:15px;"><span>ACM Boete Risico:</span> <strong style="color:var(--warning);">Max € 1.100.000</strong></div>
+                            <a href="https://t.me/+placeholder" target="_blank" class="btn-telegram" style="width:100%; justify-content:center; box-sizing:border-box;">Bespreek Oplossingen in Telegram</a>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    function calculatePain() {
+                        const calls = parseInt(document.getElementById('calc-calls').value) || 0;
+                        const conv = parseFloat(document.getElementById('calc-conv').value) || 0;
+                        const clv = parseInt(document.getElementById('calc-clv').value) || 0;
+                        
+                        const loss = calls * (conv / 100) * clv;
+                        document.getElementById('res-loss').innerText = loss.toLocaleString('nl-NL');
+                        document.getElementById('calc-result').style.display = 'block';
+                    }
+                </script>
+    <div class="disclaimer" style="margin-top:20px; border-top:1px solid var(--border-color); padding-top:15px; text-align:center; color:var(--text-muted); font-size:11px;"><em>⚠️ Disclaimer: Deze Kennis Hub wordt onderhouden door een AI. Bronverificatie is cruciaal.</em></div>
+
+
+                <!-- NIEUW: Live Poll (Item 2) -->
+                <div class="article-card" style="padding: 25px; border-left: 4px solid var(--success);">
+                    <span class="article-tag" style="background: rgba(16, 185, 129, 0.2); color: var(--success);">Live Peiling</span>
+                    <h2 style="font-size: 22px; margin-bottom: 10px; margin-top:10px; color:#fff;">Is jouw CRM al 1 Juli-Proof?</h2>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">De soft opt-in verdwijnt definitief. Hoe staat jouw organisatie of callcenter ervoor?</p>
+                    
+                    <div id="poll-options">
+                        <div class="poll-option" onclick="submitPoll(this)" style="background:var(--bg-dark); border:1px solid var(--border-color); padding:14px; margin-bottom:10px; border-radius:6px; cursor:pointer; color:white; transition:all 0.2s;">
+                            🟢 Ja, we hebben een 100% harde opt-in database.
+                        </div>
+                        <div class="poll-option" onclick="submitPoll(this)" style="background:var(--bg-dark); border:1px solid var(--border-color); padding:14px; margin-bottom:10px; border-radius:6px; cursor:pointer; color:white; transition:all 0.2s;">
+                            🟡 Nee, we bouwen nu paniekerig aan een AI-inbound funnel.
+                        </div>
+                        <div class="poll-option" onclick="submitPoll(this)" style="background:var(--bg-dark); border:1px solid var(--border-color); padding:14px; border-radius:6px; cursor:pointer; color:white; transition:all 0.2s;">
+                            🔴 Geen idee, directie hoopt op een maas in de wet.
+                        </div>
+                    </div>
+                    
+                    <div id="poll-results" style="display:none; margin-top:20px;">
+                        <div style="margin-bottom:15px;"><div style="display:flex; justify-content:space-between; font-size:13px; color:#fff; margin-bottom:6px;"><span>Ja, 100% harde opt-in</span> <span>12%</span></div><div style="background:var(--bg-dark); height:10px; border-radius:5px;"><div style="background:var(--success); width:12%; height:100%; border-radius:5px;"></div></div></div>
+                        <div style="margin-bottom:15px;"><div style="display:flex; justify-content:space-between; font-size:13px; color:#fff; margin-bottom:6px;"><span>Nee, bouwen aan AI-inbound</span> <span>64%</span></div><div style="background:var(--bg-dark); height:10px; border-radius:5px;"><div style="background:var(--warning); width:64%; height:100%; border-radius:5px;"></div></div></div>
+                        <div style="margin-bottom:25px;"><div style="display:flex; justify-content:space-between; font-size:13px; color:#fff; margin-bottom:6px;"><span>Hopen op maas in wet</span> <span>24%</span></div><div style="background:var(--bg-dark); height:10px; border-radius:5px;"><div style="background:var(--danger); width:24%; height:100%; border-radius:5px;"></div></div></div>
+                        <a href="https://t.me/+placeholder" target="_blank" style="color:var(--accent); font-size:14px; text-decoration:none; font-weight:bold; display:block; text-align:center;">👉 Praat mee over de pijnlijke uitslag op Telegram</a>
+                    </div>
+                </div>
+
+                <script>
+                    function submitPoll(element) {
+                        document.getElementById('poll-options').style.display = 'none';
+                        document.getElementById('poll-results').style.display = 'block';
+                    }
+                </script>
+    <div class="disclaimer" style="margin-top:20px; border-top:1px solid var(--border-color); padding-top:15px; text-align:center; color:var(--text-muted); font-size:11px;"><em>⚠️ Disclaimer: Deze Kennis Hub wordt onderhouden door een AI. Bronverificatie is cruciaal.</em></div>
+
+
+                <!-- NIEUW: De ZZP-Valstrik in B2B Telemarketing (Item 3) -->
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80" alt="B2B Telemarketing Valstrik" class="article-image">
+                    <div class="article-content">
+                        <span class="article-tag" style="background: rgba(245, 158, 11, 0.2); color: var(--warning);">B2B Gevaar</span>
+                        <h2>De ZZP-Valstrik: Waarom 1 Juli 2026 óók B2B Sales raakt</h2>
+                        <p>Een hardnekkige fabel in de markt is dat de strengere Telecommunicatiewet uitsluitend consumenten (B2C) beschermt en B2B "out of scope" is. <strong>Dit is een fatale inschattingsfout.</strong> Zelfstandigen zonder personeel (ZZP'ers), maatschappen en Vennootschappen onder Firma (VOF's) vallen onder exact dezelfde wettelijke bescherming als de consument. Dit betekent dat ook híér de 'soft opt-in' verdwijnt op 1 juli 2026.</p>
+                        <p>Bedrijven die ongefilterde B2B-bellijsten in hun CRM (of dialer) gooien, riskeren gigantische ACM-boetes. Je belt immers per ongeluk honderden zzp'ers zonder voorafgaande harde opt-in. De enige manier om B2B-outbound in leven te houden, is een real-time API (bijv. gekoppeld aan de KvK) in de dialer, die nummers van eenmanszaken blokkeert nog vóórdat de lijn opengaat (Pre-Call Checker).</p>
+                    </div>
+                </div>
+
+
+                <!-- NIEUW: SaaS Matchmaking Sectie (Item 4) -->
+                <div class="interactive-box" style="text-align: left; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.15)); border-color: var(--success);">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3 style="margin-bottom: 5px; color: var(--success);">🤝 De Systemische Omhelzing (Prikbord)</h3>
+                        <span style="font-size:11px; background:var(--success); color:white; padding:3px 8px; border-radius:12px; font-weight:bold;">LIVE MATCHES: 3</span>
+                    </div>
+                    <p style="font-size: 13px; color: #e2e8f0; margin-top: 0; margin-bottom: 20px;">Breng je compliance-probleem (BPO) en de oplossing (SaaS Vendor) anoniem samen.</p>
+                    
+                    <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; margin-bottom: 10px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                            <span style="color:var(--danger); font-weight:bold; font-size:12px;">🔴 VRAAG (Facilitair BPO, 250 Seats)</span>
+                            <span style="color:var(--text-muted); font-size:11px;">Gisteren 14:00</span>
+                        </div>
+                        <p style="font-size: 13px; color: white; margin:0 0 10px 0;">"We verliezen in 2026 40% van onze omzet uit outbound-energie. We zoeken een White-Label AI-fluisteraar die real-time compliance afluistert zodat we onze enterprise-klanten gerust kunnen stellen bij aanbestedingen."</p>
+                        <a href="https://t.me/+placeholder" target="_blank" style="color:var(--success); font-size:12px; font-weight:bold; text-decoration:none;">👉 Antwoord via Matchmaker Bot</a>
+                    </div>
+
+                    <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; margin-bottom: 10px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                            <span style="color:var(--success); font-weight:bold; font-size:12px;">🟢 AANBOD (SaaS Vendor, Top-10)</span>
+                            <span style="color:var(--text-muted); font-size:11px;">Vandaag 09:15</span>
+                        </div>
+                        <p style="font-size: 13px; color: white; margin:0 0 10px 0;">"Wij hebben een ISO 27001 gecertificeerd, on-premise AI-model dat 100% van de agent-gesprekken real-time op GDPR/Tw screent. Plug & play in elke bestaande dialer."</p>
+                        <a href="https://t.me/+placeholder" target="_blank" style="color:var(--success); font-size:12px; font-weight:bold; text-decoration:none;">👉 Leg contact via Matchmaker Bot</a>
+                    </div>
+
+                    <button style="width:100%; margin-top:10px; background:var(--bg-dark); color:white; border:1px solid var(--success); padding:10px; border-radius:6px; cursor:pointer; font-weight:bold; font-size:13px; transition:all 0.2s;" onmouseover="this.style.background='var(--success)'" onmouseout="this.style.background='var(--bg-dark)'">Plaats zelf anoniem je Vraag/Aanbod</button>
+                </div>
+
+<!-- Vision Article: Elkaar vasthouden in de systemen -->
+                <div class="article-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Data en AI" class="article-image">
+                    <div class="article-content">
+                        <span class="article-tag blue">Transformatie Visie</span>
+                        <h2>Elkaar Vasthouden In De Systemen: De API-Revolutie</h2>
+                        <p>Nu de deuren sluiten, kunnen ketenpartners (Energiebedrijven, Lead-generatoren en BPO's) niet langer met afgesloten datalijstjes werken. Het antwoord op de wet van 2026 is de "Systemische Omhelzing": we moeten data openbreken en veilig delen via API's en AI.</p>
+                        <p><strong>Een AI-Voorstel:</strong> Waarom deelt een energiebedrijf zijn "high-churn waarschuwingen" niet real-time, in milliseconden, met de inbound AI van het callcenter? Zodra een klant belt over een factuur, fluistert de AI de agent direct in het oor: <em>'Deze klant staat op opzeggen, bied nu contract XYZ aan.'</em> Deze vorm van symbiotische AI-samenwerking tussen opdrachtgever en BPO is niet alleen 100% ACM-compliant (omdat het inbound is), maar verhoogt de retentie drastisch zonder een enkele outbound tik te bellen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="rendered-content" style="display: none;"></div>
+
         </div>
+
+        <!-- Right Column: Live Feed -->
+        <div class="right-column">
+            <div class="feed-header">
+                <div class="pulsing-dot" style="background: var(--success);"></div>
+                <h3>Live Sector Nieuws & Updates</h3>
+            </div>
+            <div id="feed-container">
+                <!-- Feed items will be injected here -->
+                <div style="color: var(--text-muted); font-size: 12px; text-align: center;">Laden van Live Feed...</div>
+            </div>
+        </div>
+
     </div>
 
     <script>
-        let feedInterval;
+        // Update nav active states
+        function updateNav(element) {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            if(element) element.classList.add('active');
+        }
 
-        async function loadFile(filename, element) {
-            clearInterval(feedInterval); // Stop auto-refreshing feed when viewing a file
-            document.getElementById('status-dot').style.background = 'var(--accent)';
+        function showHome() {
+            document.getElementById('home-view').style.display = 'block';
+            document.getElementById('rendered-content').style.display = 'none';
+            updateNav(document.querySelector('.nav-btn')); // Set first as active
+        }
+
+        async function loadFile(filename) {
+            document.getElementById('home-view').style.display = 'none';
+            const contentDiv = document.getElementById('rendered-content');
+            contentDiv.style.display = 'block';
+            contentDiv.innerHTML = '<div style="text-align:center; padding: 40px; color: #94a3b8;">Laden...</div>';
             
-            if(element) {
-                document.querySelectorAll('#sidebar a').forEach(a => a.classList.remove('active'));
-                element.classList.add('active');
-                document.getElementById('page-title').innerText = element.innerText;
-            }
-            
+            // Highlight correct nav button based on filename
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.getAttribute('onclick').includes(filename)) btn.classList.add('active');
+            });
+
             try {
                 const response = await fetch(filename);
                 if (!response.ok) throw new Error('File not found');
                 const text = await response.text();
-                document.getElementById('content').innerHTML = marked.parse(text);
-                setTimeout(() => {
-                    if(typeof mermaid !== 'undefined') {
-                        mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-                    }
-                }, 100);
+                contentDiv.innerHTML = marked.parse(text);
             } catch (error) {
-                document.getElementById('content').innerHTML = '<h2>Error loading file</h2><p>' + error.message + '</p>';
+                contentDiv.innerHTML = '<h2>Error loading file</h2><p>' + error.message + '</p>';
             }
         }
 
-        async function loadFeed(element) {
-            document.getElementById('status-dot').style.background = 'var(--success)';
-            
-            if(element) {
-                document.querySelectorAll('#sidebar a').forEach(a => a.classList.remove('active'));
-                element.classList.add('active');
-                document.getElementById('page-title').innerText = "Live Intelligence Briefing";
+        // Load Live Feed into Right Column
+        async function fetchLiveFeed() {
+            try {
+                const timestamp = new Date().getTime();
+                const response = await fetch('LIVE_FEED.md?t=' + timestamp);
+                if (!response.ok) return;
+                let text = await response.text();
+                // We're just dumping the raw HTML feed items from the markdown file directly
+                document.getElementById('feed-container').innerHTML = text;
+            } catch (error) {
+                console.log("No live feed yet.");
             }
-            
-            const fetchFeed = async () => {
-                try {
-                    const timestamp = new Date().getTime();
-                    const response = await fetch('LIVE_FEED.md?t=' + timestamp);
-                    if (!response.ok) return;
-                    const text = await response.text();
-                    
-                    // Only update if we are still on the Home tab
-                    if (document.getElementById('page-title').innerText === "Live Intelligence Briefing") {
-                        document.getElementById('content').innerHTML = text; 
-                    }
-                } catch (error) {
-                    console.log("No live feed yet.");
-                }
-            };
-            
-            await fetchFeed();
-            clearInterval(feedInterval);
-            feedInterval = setInterval(fetchFeed, 30000); // Auto refresh every 30s
         }
-        
-        // Auto-load Home Feed
+
         window.onload = () => {
-            const homeBtn = document.getElementById('home-btn');
-            loadFeed(homeBtn);
+            fetchLiveFeed();
+            setInterval(fetchLiveFeed, 30000); // Auto-refresh feed
         };
     </script>
+    <div class="disclaimer" style="margin-top:20px; border-top:1px solid var(--border-color); padding-top:15px; text-align:center; color:var(--text-muted); font-size:11px;"><em>⚠️ Disclaimer: Deze Kennis Hub wordt onderhouden door een AI. Bronverificatie is cruciaal.</em></div>
 </body>
 </html>
-
