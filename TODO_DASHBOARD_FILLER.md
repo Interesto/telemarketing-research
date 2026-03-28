@@ -11,10 +11,10 @@
 
 ### Andere Manieren van Werken (Nieuwe Visies & Concepten)
 *Nieuwe, disruptieve methoden om het klantcontact van de toekomst vorm te geven. Deze worden in komende heartbeats uitgewerkt.*
-- [ ] **Concept A: De 'Zero-Party Data' Ruilhandel** - Artikelenreeks over hoe bedrijven korting of micro-services moeten ruilen in ruil voor keiharde, vrijwillige opt-ins.
-- [ ] **Concept B: Asynchroon Omnichannel** - De verschuiving van "live bellen" naar geautomatiseerde, asynchrone WhatsApp-flows die door LLM's worden beheerd.
+- [x] **Concept A: De 'Zero-Party Data' Ruilhandel** - Artikelenreeks over hoe bedrijven korting of micro-services moeten ruilen in ruil voor keiharde, vrijwillige opt-ins.
+- [x] **Concept B: Asynchroon Omnichannel** - De verschuiving van "live bellen" naar geautomatiseerde, asynchrone WhatsApp-flows die door LLM's worden beheerd.
 - [ ] **Concept C: Bot-to-Bot Commerce (API's voor de Consument)** - Visie-stuk: Waarom B2C-bedrijven hun API's open moeten zetten zodat de *persoonlijke AI* van de consument autonoom het contract kan oversluiten of opzeggen.
 - [ ] **Concept D: BPO als Compliance-Garantie** - Nieuwe BPO strategie: Stop met het verkopen van "bel-uren", start met het verkopen van "100% compliant transacties", verzekerd door immutable AI-logs.
 
 ---
-*Status: Interactieve dashboard-fase voltooid. In de volgende Heartbeat pakken we Concept A en/of B op.*
+*Status: Concept A (Zero-Party Data Ruilhandel) en Concept B (Asynchroon Omnichannel) voltooid. Volgende heartbeat: Concept C en D.*
